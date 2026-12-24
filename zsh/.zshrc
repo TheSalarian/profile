@@ -128,6 +128,9 @@ bindkey "^[[4~"	end-of-line				# End
 bindkey "^[[F"		end-of-line				# End
 bindkey "^[[3~"	delete-char				# Delete
 
+# Wordchars - Characters below are considered to be part of their adjacent words.
+export WORDCHARS=''
+
 # Options
 setopt correct			# Enable correction of mistyped commmands
 setopt autocd 			# Enables changing directories by name alone, without 'cd'
