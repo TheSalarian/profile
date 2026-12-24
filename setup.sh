@@ -1,26 +1,20 @@
-#!/bin/sh
+#!/bin/bash
 
-script_location=$(find "$HOME" -type f -iname "setup.sh")
+script_location=$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )
 echo "Script location: $script_location"
-working_dir=$(dirname -- $script_location)
-echo "Working directory: $working_dir\n"
 
-# Basic error handling
+# Ensure submodules were cloned
 
-if [ $(find ~ -iname "setup.sh" | wc -l) -gt 1 ]; then
-	echo "Multiple setup.sh scripts found. Exiting."
-	return
-fi
-
-if [ $(ls "$working_dir/zsh/zsh-autosuggestions" | wc -l) -lt 3 ]; then
-	echo "Directory \"zsh-autosuggestions\" appears to be empty. \"Git clone\" was likely run without the \"--recurse-submodules\" option. Exiting."
-	return
-fi
-
-if [ $(ls "$working_dir/zsh/zsh-completions" | wc -l) -lt 3 ]; then
-	echo "Directory \"zsh-completions\" appears to be empty. \"Git clone\" was likely run without the \"--recurse-submodules\" option. Exiting."
-	return
-fi
+for module in autosuggestions completions
+do
+	if [ $(ls "$script_location/zsh/zsh-$module" | wc -l) -lt 3 ]; then
+		echo "\"zsh-$module\" is empty. \"Git clone\" was run without \"--recurse-submodules\". Attempting fix."
+		echo
+		git -C $script_location submodule update --init --recursive || exit 1
+		echo
+		break
+	fi
+done
 
 # Main script
 
@@ -37,8 +31,8 @@ if command -v nano >/dev/null 2>&1 ; then
 		echo -e "\tOld ~/.config/nano found. Removing..."
 		rm -r ~/.config/nano
 	fi
-	echo -e "\tCopying $working_dir/nano to ~/.config..."
-	cp -r $working_dir/nano ~/.config/
+	echo -e "\tCopying $script_location/nano to ~/.config..."
+	cp -r $script_location/nano ~/.config/
 fi
 
 if command -v zsh >/dev/null 2>&1 ; then
@@ -49,10 +43,10 @@ if command -v zsh >/dev/null 2>&1 ; then
 		echo -e "\tOld ~/.config/zsh found. Removing..."
 		rm -r ~/.config/zsh
 	fi
-	echo -e "\tCopying $working_dir/.zshenv to ~"
-	cp $working_dir/.zshenv ~
-	echo -e "\tCopying $working_dir/zsh to ~/.config/"
-	cp -r $working_dir/zsh ~/.config/
+	echo -e "\tCopying $script_location/.zshenv to ~"
+	cp $script_location/.zshenv ~
+	echo -e "\tCopying $script_location/zsh to ~/.config/"
+	cp -r $script_location/zsh ~/.config/
 fi
 
 echo "Setup complete!"
