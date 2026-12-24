@@ -12,7 +12,7 @@ export HISTSIZE=10000
 export SAVEHIST=10000
 export PROFILE_VERSION=1
 
-export LESSHISTIFLE="$XDG_STATE_HOME/less/history"
+export LESSHISTFILE="$XDG_STATE_HOME/less/history"
 
 # Disable Terminal.app session management.
 export SHELL_SESSIONS_DISABLE=1
