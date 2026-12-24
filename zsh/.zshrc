@@ -140,5 +140,7 @@ setopt share_history	# Enables sharing history between ttys
 # Misc
 HISTFILE=$ZDOTDIR/history
 
+printf "%s\n" "[zshrc v$PROFILE_VERSION]"
+
 preexec() { zshrc_start_timer }
 precmd() { zshrc_command_duration }
