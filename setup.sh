@@ -39,10 +39,7 @@ if command -v zsh >/dev/null 2>&1 ; then
 	echo "Zsh installed at $(command -v zsh)"
 	echo -e "\tRecursively deleting existing zshenv, zshrc, and zcompdump files..."
 	find ~ -maxdepth 1 -type f \( -iname ".zshenv" -or -iname "*zsh*" -or -iname "*zcomp*" \) -delete
-	if [ -d ~/.config/zsh ]; then
-		echo -e "\tOld ~/.config/zsh found. Removing..."
-		rm -r ~/.config/zsh
-	fi
+
 	echo -e "\tCopying $script_location/.zshenv to ~"
 	cp $script_location/.zshenv ~
 	echo -e "\tCopying $script_location/zsh to ~/.config/"
