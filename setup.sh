@@ -5,6 +5,8 @@ echo "Script location: $script_location"
 working_dir=$(dirname -- $script_location)
 echo "Working directory: $working_dir\n"
 
+pushd $working_dir
+
 # Basic error handling
 
 if [ $(find ~ -iname "setup.sh" | wc -l) -gt 1 ]; then
@@ -13,13 +15,13 @@ if [ $(find ~ -iname "setup.sh" | wc -l) -gt 1 ]; then
 fi
 
 if [ $(ls "$working_dir/zsh/zsh-autosuggestions" | wc -l) -lt 3 ]; then
-	echo "Directory \"zsh-autosuggestions\" appears to be empty. \"Git clone\" was likely run without the \"--recurse-submodules\" option. Exiting."
-	return
+	echo "Directory \"zsh-autosuggestions\" appears to be empty. \"Git clone\" was likely run without the \"--recurse-submodules\" option. Attempting to clone."
+	git submodule update --init --recursive || return 1
 fi
 
 if [ $(ls "$working_dir/zsh/zsh-completions" | wc -l) -lt 3 ]; then
-	echo "Directory \"zsh-completions\" appears to be empty. \"Git clone\" was likely run without the \"--recurse-submodules\" option. Exiting."
-	return
+	echo "Directory \"zsh-completions\" appears to be empty. \"Git clone\" was likely run without the \"--recurse-submodules\" option. Attempting to clone."
+	git submodule update --init --recursive || return 1
 fi
 
 # Main script
@@ -54,5 +56,7 @@ if command -v zsh >/dev/null 2>&1 ; then
 	echo -e "\tCopying $working_dir/zsh to ~/.config/"
 	cp -r $working_dir/zsh ~/.config/
 fi
+
+popd
 
 echo "Setup complete!"
