@@ -114,8 +114,9 @@ alias ...="cd ../.."
 alias ....="cd ../../.."
 alias clera="clear"
 alias grep="grep --color=auto"
-alias ls="ls --color -a"
-alias la="ls -l"
+alias ls="LC_COLLATE=C ls --color -a"
+alias la="LC_COLLATE=C ls -l"
+# LC_COLLATE=C ensures dotfiles are listed before other files rather than being intermixed.
 
 # Key bindings
 bindkey "^[[1;5D"	backward-word			# Ctrl + Left arrow
